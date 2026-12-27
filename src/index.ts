@@ -23,7 +23,7 @@ export interface Size {
 
 function createDummyElement(text: string, options: Options): HTMLElement {
   const element = document.createElement('div')
-  const textNode = document.createTextNode(text)
+  const textNode = document.createTextNode(text.replace(/\r\n?/g, '\n'))
 
   element.appendChild(textNode)
 
@@ -38,6 +38,7 @@ function createDummyElement(text: string, options: Options): HTMLElement {
   element.style.width = options.width
   element.style.height = 'auto'
   element.style.wordBreak = options.wordBreak
+  element.style.whiteSpace = 'pre-line'
 
   document.body.appendChild(element)
 
