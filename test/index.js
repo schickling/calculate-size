@@ -82,3 +82,14 @@ test('with fixed width', async t => {
   t.is(width, 100)
   t.is(height, 72)
 })
+
+test('explicit line breaks', async t => {
+  const options = { lineHeight: '24px' }
+  const longest = await calculateSize('cdefg', options)
+
+  for (const newline of ['\n', '\r\n', '\r']) {
+    const multiline = await calculateSize('ab' + newline + 'cdefg', options)
+    t.is(multiline.width, longest.width)
+    t.is(multiline.height, 48)
+  }
+})
